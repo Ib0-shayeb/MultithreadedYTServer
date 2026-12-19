@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -Wextra -g -std=c++17 -pthread
+CXXFLAGS = -Wall -Wextra -O3 -g -std=c++17 -pthread -DNDEBUG
 
 all: server
 
