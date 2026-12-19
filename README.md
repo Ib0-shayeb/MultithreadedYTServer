@@ -51,7 +51,21 @@ In order to test the server try using the bash commands:
 for i in {1..10}; do curl -s http://127.0.0.1:3500 & done
 ```
 
-
 ```
 ab -n 10000 -c 100 http://127.0.0.1:3500/
 ```
+### Benchmarking
+
+Tested locally against the loopback interface (`127.0.0.1:3500`) serving a static `text/plain` response with `Connection: close` and `Content-Length` headers.
+
+**Environment & Build**
+- Tool: `wrk` (4 threads, 200 concurrent connections, 30s duration)
+- Flags: `g++ -Wall -Wextra -std=c++17 -pthread -DNDEBUG`
+
+**Results**
+| Metric | Value |
+| :--- | :--- |
+| **Throughput** | **51,060 – 51,498 req/sec** |
+| **Average Latency** | **1.72 – 1.90 ms** |
+| **Total Requests (30s)** | **~1.54 million** |
+| **Socket Errors** | **0** |
