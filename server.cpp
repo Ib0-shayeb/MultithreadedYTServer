@@ -69,10 +69,8 @@ int main(int argc, char** argv) {
     }
 
     size_t num_threads = std::thread::hardware_concurrency();
-    if (num_threads == 0) num_threads = 8;
-    
-    //  "... - 1" for main accept() loop
-    thread_pool pool(num_threads - 1); 
+    num_threads = (num_threads > 1) ? num_threads - 1 : 1;
+    thread_pool pool(num_threads); 
 
     std::cout << "Booting Thread Pool with " << (num_threads - 1) << " worker threads...\n";
     std::cout << "Server listening on " << argv[1] << ":" << DESIRED_PORT << "...\n";
