@@ -7,15 +7,18 @@ void handle_client(int client_sock) {
         std::cout << "\n--- New Request ---\n" << request << "\n-------------------\n";
     }
 
-    std::string response = 
+    static const std::string body = "Hello from the upgraded C++ Server!";
+    std::string response =
         "HTTP/1.1 200 OK\r\n"
         "Content-Type: text/plain\r\n"
+        "Content-Length: " + std::to_string(body.size()) + "\r\n"
         "Connection: close\r\n"
-        "\r\n"
-        "Hello from the fully upgraded C++ Server!";
+        "\r\n" +
+        body;
 
-    send_all(client_sock, response.c_str(), response.length());
+    if (!request.empty()) {
+        send_all(client_sock, response.c_str(), response.size());
+    }
 
-    
     close(client_sock);
 }
